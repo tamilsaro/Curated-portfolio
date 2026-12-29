@@ -1,0 +1,114 @@
+/* Type and interaction rhythm */
+:root{
+ --type: "Portfolio Helvetica", Helvetica, "Helvetica Neue", Arial, sans-serif;
+ --ease:cubic-bezier(.2,.75,.2,1);
+ --ink:#201816;
+ --paper:#fffdfa;
+ font-family:var(--type);
+ color:var(--ink);
+ scroll-padding-top:116px;
+}
+body{background:var(--paper)}
+h1,h2,h3{font-weight:700;letter-spacing:-.055em}
+h1{line-height:1.01}
+h2{line-height:1.065}
+small,.legal,figcaption,.archiveRow>span,.steps span,.notice{
+ font:700 11px/1.55 var(--type);letter-spacing:.105em
+}
+p{letter-spacing:-.012em}
+.titleLine{display:block}
+.mask{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.1em .075em .145em;margin:-.1em -.075em -.145em}
+.revealWord{display:block}
+.hero .titleLine:last-child .mask:last-child{color:#bc5100}
+.hero .titleLine:last-child .mask:last-child .revealWord{position:relative}
+.hero .titleLine:last-child .mask:last-child .revealWord:after{
+ content:'';position:absolute;bottom:.01em;left:0;right:.05em;height:.055em;border-radius:20px;background:var(--orange);transform-origin:left
+}
+.moving .hero .revealWord:after{animation:ink-in .74s .84s var(--ease) backwards}
+@keyframes ink-in{from{transform:scaleX(0)}}
+.roll{display:inline-block;line-height:1.18;overflow:hidden;vertical-align:middle}
+.roll span{display:block;position:relative;transition:transform .45s var(--ease)}
+.roll span:after{content:attr(data-text);position:absolute;top:120%;left:0;white-space:nowrap}
+.moving :is(a,button):is(:hover,:focus-visible) .roll span{transform:translateY(-120%)}
+.btn{border-radius:100px;font-weight:600;transition:background .3s,box-shadow .35s,color .3s}
+.btn:hover{box-shadow:0 8px 24px #a64b001c}
+.btn.orange{color:#330000}
+.hero .btn:not(.orange){background:#fff}
+.hero .btn:not(.orange):hover{background:#fff0dc}
+.logo span,.numbers span{color:#cc5900}
+.hero small{color:#70421d}
+#work{border-top:0;padding-top:clamp(20px,3vw,54px)}
+/* A sticky inset capsule, on light and dark sections. */
+header{
+ position:sticky;top:14px;width:min(92%,1040px);margin:14px auto 0;isolation:isolate;
+ border:1px solid #ffffffd9;border-radius:50px;background:rgba(255,253,249,.78);
+ -webkit-backdrop-filter:blur(26px) saturate(155%);backdrop-filter:blur(26px) saturate(155%);
+ box-shadow:0 1px 3px #3819040c,0 10px 36px #38190410,0 0 0 1px #5927000b;
+ transition:background .35s,box-shadow .4s;
+}
+header.compact{background:rgba(255,253,249,.86);box-shadow:0 10px 32px #31170220,0 0 0 1px #43280012}
+header .wrap.bar{width:100%;height:64px;padding:0 10px 0 26px}
+header .logo{font-size:22px}
+header .btn.orange{border-radius:50px;background:#330000;color:#ffb443;font-weight:600;gap:12px;padding-inline:20px}
+header .btn.orange:hover{background:var(--orange);color:#330000}
+.reading{left:50%;bottom:-1px;width:72%;margin-left:-36%;border-radius:100px}
+nav a:after{display:none}
+nav{position:relative;isolation:isolate;gap:2px}
+nav a{padding:13px clamp(12px,1.3vw,21px);font-weight:500;color:#413935;border-radius:50px}
+nav [aria-current]{color:#803900;font-weight:600}
+.rail{position:absolute;left:0;top:1px;bottom:1px;z-index:-1;pointer-events:none;background:#ff990026;opacity:0;border-radius:50px;transition:transform .42s var(--ease),width .42s var(--ease),opacity .2s}
+nav a:hover{color:#351e12}
+.ribbon{background:#2b1711;padding:19px 0;color:#fff5eb}
+.run span{font-size:clamp(19px,1.8vw,30px);letter-spacing:-.035em}
+.moving .belt{animation-duration:42s}
+.moving .run svg{animation:none}
+.moving .hero .btn.orange svg,.moving .portrait:after,.moving .steps button[aria-pressed=true] svg{animation:none}
+.dark{background:radial-gradient(ellipse at 78% 42%,#603216,transparent 50%),#201411;background-size:100% 145%}
+.dark .demo{box-shadow:0 35px 90px -18px #13050185}
+.brief{background:#fff2df}
+.stockGraph .level{border-radius:4px;background:linear-gradient(#ffc367,#ff9000)}
+.toolstage{background:radial-gradient(ellipse at 50% 34%,#ffdaa2,#fff3e4 54%,#fff7ef);border:1px solid #f3e3d3}
+.toolstage .dial{border-color:#dfb881}
+.toolstage .dial:before{border-color:#d9a05c}
+.satellite img{box-shadow:0 8px 20px -4px #763e1826}
+.portrait{background:#ffd6a1}
+.numbers{letter-spacing:-.06em}
+blockquote{font-weight:500;letter-spacing:-.04em}
+footer{background:#fff1dd}
+footer h2{max-width:12em}
+#contact .contactRow .icon:hover{background:var(--orange)}
+@media(min-width:851px){
+ .hero{padding-block:clamp(78px,8.8vw,152px)}
+ .hero h1{font-size:clamp(43px,4.85vw,75px)}
+ .hero p{max-width:25em}
+}
+@media(max-width:850px){
+ header{top:10px;margin-top:10px;width:92%}
+ header .wrap.bar{height:58px;padding:0 9px 0 19px}
+ header .btn.orange{min-height:40px;font-size:13px;padding:0 15px}
+ nav.open{position:absolute;top:calc(100% + 10px);width:100%;background:#fffdf9fa;border:1px solid #ffffffcf;border-radius:26px;padding:12px 20px;max-height:calc(100dvh - 100px);overflow:auto;box-shadow:0 18px 50px #331a1226}
+ nav a{border-radius:0;display:flex;padding:16px 5px}
+ nav a:first-of-type{border:0}
+ .rail{display:none}
+ nav [aria-current]:before{content:'';width:7px;height:7px;border-radius:50%;margin-right:10px;background:var(--orange)}
+ .hero h1{margin:auto;font-size:clamp(36px,6.5vw,55px)}
+}
+@media(max-width:530px){
+ header .logo{font-size:19px}
+ header .btn.orange{font-size:12px;padding-inline:14px}
+ .hero h1{font-size:clamp(33px,8.65vw,46px)}
+ .bar .actions{margin-right:4px}
+ .menu{width:38px}
+}
+@media(max-width:355px){
+ header .logo{font-size:17px}
+ header .btn.orange{padding-inline:10px}
+ header .wrap.bar{padding-left:14px}
+}
+/* Morph covers between their actual grid and list positions. */
+.changing-layout::view-transition-group(*){animation-duration:.55s;animation-timing-function:var(--ease)}
+.changing-layout::view-transition-old(root),.changing-layout::view-transition-new(root){animation-duration:.22s}
+.changing-layout .gallery,.changing-layout .project,.changing-layout .cover img{animation:none!important}
+.changing-layout .cover{transform:none!important}
+@media(prefers-reduced-motion:reduce){html:not(:has(.moving))::view-transition-group(*){animation:none}}
+

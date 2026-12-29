@@ -1,0 +1,107 @@
+
+@media(max-width:1050px){
+ .wrap{width:91%}
+ .split{gap:5%;grid-template-columns: .88fr 1.12fr}
+ .hero{min-height:auto}
+ .hero h1{font-size:clamp(40px,5.3vw,56px)}
+ .toolbox button{font-size:13px;gap:7px;padding:14px 10px}
+ .toolbox svg{display:none}
+ .demo{padding:20px}
+ .filters button{padding-inline:7px;font-size:12px}
+ .dark .split{grid-template-columns:36% 1fr}
+ .steps button{gap:10px}
+}
+@media(max-width:850px){
+ .bar{height:66px}
+ .menu{display:grid;order:3}
+ .bar .actions{margin-left:auto;gap:6px}
+ nav{display:none}
+ nav.open{position:absolute;display:grid;top:100%;left:0;width:100%;padding:10px 5% 25px;gap:0;background:white;box-shadow:0 18px 22px #1719180e;animation:slide .28s}
+ nav a{padding:16px 0;border-top:1px solid var(--line);font-size:17px}
+ .hero,.split,.dark .split{grid-template-columns:minmax(0,1fr);gap:36px}
+ .hero{text-align:center;padding:64px 0 32px;gap:0}
+ .hero .actions,.hero small{justify-content:center}
+ .hero h1{font-size:clamp(36px,7vw,58px);max-width:15em;margin:auto}
+ .hero p{margin:22px auto 26px;max-width:30em}
+ .field{width:100%;max-width:680px;margin:auto}
+ .field canvas{aspect-ratio:2.65}
+ .archive{margin-top:72px}
+ .sectionHead{margin-bottom:28px}
+ .demo{padding:28px}
+ .toolbox{grid-template-columns:repeat(3,1fr);margin-top:26px}
+ .toolbox button{justify-content:center}
+ .toolstage{padding:32px 7%}
+ .dial{width:150px}
+ .about{grid-template-columns:35% 1fr}
+ .portrait{aspect-ratio:.82}
+ .numbers{margin-top:52px}
+ .numbers p{font-size:13px}
+ .foot{font-size:14px}
+ .foot>div{gap:12px}
+}
+@media(max-width:615px){
+ .wrap{width:90%}
+ .bar .btn{padding-inline:12px;min-height:40px;font-size:13px}
+ .bar .btn svg{display:none}
+ .bar .actions{gap:2px}
+ .bar .icon{width:39px}
+ .logo{font-size:20px;gap:3px}
+ .hero{padding-top:48px}
+ .hero h1{font-size:clamp(33px,8.8vw,48px)}
+ .hero small,small{font-size:11px;letter-spacing:.04em}
+ .hero p{font-size:16px}
+ .hero .actions{gap:8px}
+ .btn{font-size:14px;gap:10px;padding:0 15px;min-height:48px}
+ .field canvas{aspect-ratio:1.7}
+ #work{padding-top:36px}
+ h2{font-size:clamp(33px,8.15vw,44px)}
+ .section{margin-block:76px}
+ .sectionHead{align-items:center;gap:10px}
+ .sectionHead small{margin-bottom:10px}
+ .switch{padding:2px}
+ .switch .icon{width:40px;height:40px;font-size:16px}
+ .gallery.grid,.about,.numbers{grid-template-columns:minmax(0,1fr)}
+ .gallery.grid{gap:34px;padding-bottom:0}
+ .grid .project:nth-child(even){translate:none}
+ .label{margin:16px 0 6px}
+ .label small{margin-bottom:4px}
+ .list .project{grid-template-columns:24% 1fr}
+ .list p{display:none}
+ .list h3{font-size:19px}
+ .list small{font-size:10px}
+ .list .label svg{width:30px;height:30px;padding:6px}
+ .archiveRow{gap:14px}
+ .archiveRow strong{font-size:19px}
+ .archiveRow p{font-size:14px}
+ .steps{margin:24px 0 12px}
+ .steps button{min-height:53px}
+ .demo{padding:15px;font-size:13px;border-radius:16px}
+ .brief{padding:14px;min-height:140px}
+ .filters{gap:3px}
+ .filters button{font-size:11px;padding-inline:5px}
+ .item{grid-template-columns:1fr 32px 44px}
+ .toolbox{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .toolbox button{justify-content:start;padding:12px}
+ .portrait{width:min(100%,365px);aspect-ratio:1}
+ .numbers{grid-template-columns:repeat(2,1fr);padding:30px 0}
+ figure{margin-top:64px}
+ .question button{min-height:70px;text-align:left}
+ footer h2{font-size:40px}
+ .contactRow{gap:8px}
+ .foot{display:grid;grid-template-columns:1fr auto;gap:12px}
+ .foot>div{grid-column:1/-1;grid-row:2;justify-content:center;gap:20px}
+}
+@media(max-width:360px){
+ .logo{font-size:18px}
+ .bar .btn{font-size:12px;padding-inline:9px}
+ .btn{font-size:13px;padding-inline:10px}
+ .filters{display:grid;grid-template-columns:repeat(3,1fr)}
+ .filters button{padding:4px}
+}
+.still *,.still *:after,.still *:before{transition:none!important;animation:none!important}
+.still .project img,.still button,.still a,.still svg,.still .toolbox img{scale:1!important;transform:none!important}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .moving *,.moving *:before,.moving *:after{animation:none!important;transition:none!important}
+}
+

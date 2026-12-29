@@ -1,0 +1,60 @@
+/* An unbroken loop with two identical runs. */
+.ribbon{overflow:hidden;background:#161915;color:white;padding:22px 0;margin:0 auto clamp(36px,5vw,80px);user-select:none}
+.belt,.run,.run span{display:flex;align-items:center;width:max-content}
+.run span{font-size:clamp(20px,2vw,30px);letter-spacing:-.035em;gap:24px;padding-right:clamp(44px,5vw,86px)}
+.run svg{color:var(--lime);font-size:1.15em}
+.moving .belt{animation:conveyor 33s linear infinite}
+.moving .run svg{animation:tumble 6s ease-in-out infinite}
+.moving .run span:nth-child(even) svg{animation-delay:-3s}
+@keyframes conveyor{to{transform:translate3d(-50%,0,0)}}
+@keyframes tumble{0%,65%{transform:rotate(0)}85%,100%{transform:rotate(360deg)}}
+.moving .hero small:before{animation:available 2.6s ease-out infinite}
+@keyframes available{0%{box-shadow:0 0 0 0 #81cf3390}70%,100%{box-shadow:0 0 0 12px #81cf3300}}
+.moving .hero .btn.lime svg{animation:invite 2.2s ease-in-out infinite}
+@keyframes invite{0%,65%,100%{translate:0 0}80%{translate:0 5px}}
+.moving .grid .cover{position:relative;transform:perspective(950px) rotateY(var(--yaw,0deg)) rotateX(var(--pitch,0deg));transition:transform .36s ease-out,box-shadow .4s}
+.moving .grid .cover:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at var(--light,50%) 0%,#fff3,transparent 70%);opacity:0;transition:opacity .4s}
+@media(hover:hover){
+ .moving .grid .project:hover .cover:after{opacity:1}
+ .moving .grid .project:hover .cover{box-shadow:0 22px 36px -22px #18241766;transition-duration:.14s}
+}
+.moving .gallery{animation:layout-in .52s cubic-bezier(.22,.7,.23,1)}
+@keyframes layout-in{from{opacity:.25;transform:translateY(22px)}}
+.archiveRow{position:relative;isolation:isolate}
+.archiveRow:before{content:"";position:absolute;z-index:-1;inset:0;background:#edffdd;transform:scaleX(0);transform-origin:left;transition:transform .38s cubic-bezier(.25,.8,.3,1)}
+.archiveRow:is(:hover,:focus-visible):before{transform:scaleX(1)}
+.stockGraph{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 0;margin:24px 0 0;border-top:1px solid #ffffff25}
+.stockGraph small{margin-bottom:5px;font-size:11px}
+.stockGraph strong{display:block;font-size:clamp(22px,2.1vw,32px);letter-spacing:-.04em;font-weight:500}
+.columns{display:flex;align-items:stretch;gap:6px;flex:1;max-width:210px;height:76px}
+.track{flex:1;position:relative;background:#ffffff12;border-radius:4px;overflow:hidden}
+.level{position:absolute;inset:auto 0 0;background:var(--lime);transform-origin:bottom;transition:height .6s cubic-bezier(.2,.8,.2,1)}
+.moving .level{animation:rise .76s cubic-bezier(.2,.8,.2,1) backwards}
+.moving .level:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,#ffffffa6,transparent);animation:scan 3s ease-in-out infinite;animation-delay:inherit}
+.moving .stockGraph strong{animation:total .5s ease-out}
+@keyframes total{from{color:var(--lime);transform:translateY(7px)}}
+@keyframes scan{0%{transform:translateY(120%)}55%,100%{transform:translateY(-120%)}}
+@keyframes rise{from{transform:scaleY(.01)}}
+.moving .steps button[aria-pressed=true] svg{animation:nudge 1.8s ease-in-out infinite alternate}
+@keyframes nudge{to{translate:6px 0}}
+.toolstage{overflow:hidden}
+.toolstage .dial{margin-top:19px;margin-bottom:50px}
+.dial:after{display:none}
+.satellites{position:absolute;inset:0;pointer-events:none}
+.satellite{position:absolute;inset:0;transform:rotate(var(--angle))}
+.satellite img{position:absolute;left:50%;top:0;translate:-50% -50%;width:clamp(34px,3.5vw,46px);height:auto;aspect-ratio:1;background:white;padding:8px;border-radius:12px;box-shadow:0 4px 12px #101b1515;filter:none;animation:none;transform:rotate(calc(-1 * var(--angle)))}
+.moving .satellites{animation:turn 24s linear infinite}
+.moving .satellite img{animation:counterturn 24s linear infinite}
+@keyframes counterturn{from{transform:rotate(calc(-1 * var(--angle)))}to{transform:rotate(calc(-360deg - var(--angle)))}}
+.moving .toolstage .swap{animation:swap-up .58s cubic-bezier(.15,.68,.14,1)}
+@keyframes swap-up{from{opacity:.2;transform:translateY(15px) scale(.96)}}
+blockquote span{display:inline-block;white-space:pre}
+.moving .portrait{position:relative}
+.moving .portrait:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 40%,#ffffff38,transparent 60%);animation:photo-light 7s ease-in-out infinite}
+@keyframes photo-light{0%,55%{translate:-110% 0}90%,100%{translate:110% 0}}
+.moving .question button:hover svg{scale:1.22}
+.moving .contactRow a{position:relative;border-color:transparent}
+.moving .contactRow a:after{content:"";position:absolute;bottom:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,#151615 25%,#89c838 50%,#151615 75%);background-size:220% 100%;animation:underline-flow 3s linear infinite}
+@keyframes underline-flow{to{background-position:185% 0}}
+@media(max-width:615px){.ribbon{padding:16px 0}.run span{gap:14px}.columns{height:60px}.stockGraph{margin-top:16px}}
+
