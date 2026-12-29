@@ -1,0 +1,341 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap");
+
+:root {
+  font-family: "DM Sans", "Arial", sans-serif;
+  color: #f5f7ff;
+  background: #000;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+.portfolio {
+  min-height: 100vh;
+  padding: 17px 24px 27px;
+  background: linear-gradient(113deg, #0646e8 0%, #0537ec 48%, #1018e6 100%);
+}
+
+.topbar {
+  width: min(100%, 380px);
+  height: 25px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.identity {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  text-decoration: none;
+  font-size: 9px;
+  line-height: 1.15;
+}
+
+.identity strong {
+  font-weight: 700;
+}
+
+.identity span {
+  opacity: 0.9;
+}
+
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-top: 2px;
+}
+
+.social-links a {
+  display: grid;
+  width: 16px;
+  height: 16px;
+  place-items: center;
+  opacity: 0.85;
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.social-links a:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.social-links a:focus-visible {
+  border-radius: 3px;
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.social-links svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.15;
+}
+
+.intro {
+  width: min(100%, 380px);
+  margin: 46px auto 0;
+  text-align: center;
+}
+
+.intro h1 {
+  margin: 0;
+  font-size: clamp(22px, 3.35vw, 25px);
+  font-weight: 700;
+  letter-spacing: -0.75px;
+  line-height: 1.16;
+}
+
+.intro p {
+  max-width: 360px;
+  margin: 12px auto 0;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.22px;
+  line-height: 1.22;
+  text-align: left;
+}
+
+.projects {
+  width: min(100%, 354px);
+  display: grid;
+  gap: 12px;
+  margin: 44px auto 0;
+}
+
+.project-card {
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 5%);
+  border-radius: 25px;
+  background: linear-gradient(110deg, #142a9b 0%, #0c277e 100%);
+  box-shadow: inset 0 1px 9px rgb(255 255 255 / 7%), 0 7px 18px rgb(0 20 100 / 12%);
+  text-decoration: none;
+  transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
+}
+
+.project-card:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(110deg, #1a35b4 0%, #102d92 100%);
+  box-shadow: inset 0 1px 12px rgb(255 255 255 / 10%), 0 10px 22px rgb(0 20 100 / 22%);
+}
+
+.project-mark {
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 15px;
+}
+
+.stockwise-mark {
+  border: 1px solid #292929;
+  background: radial-gradient(circle at 30% 20%, #444, #090909 70%);
+  box-shadow: inset 0 0 0 2px #292929;
+}
+
+.stockwise-mark span {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  border: 5px solid #f5f5f5;
+  border-radius: 5px;
+  color: #f5f5f5;
+  font-size: 29px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.project-copy {
+  min-width: 0;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.project-category {
+  color: #c1ccff;
+  font-size: 9px;
+  line-height: 1;
+}
+
+.project-name {
+  overflow: hidden;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.45px;
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.project-description {
+  overflow: hidden;
+  color: #c5d0ff;
+  font-size: 9px;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.arrow-icon {
+  width: 11px;
+  height: 11px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.2;
+}
+
+.project-card > .arrow-icon {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 13px;
+  opacity: 0;
+  transform: translate(-4px, 4px);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.project-card:hover > .arrow-icon {
+  opacity: 0.9;
+  transform: translate(0, 0);
+}
+
+.link-columns {
+  width: min(100%, 330px);
+  margin: 32px auto 0;
+}
+
+.link-column h2 {
+  margin: 0 0 10px;
+  color: #d3dcff;
+  font-size: 9px;
+  font-weight: 400;
+}
+
+.link-column ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 22px;
+  row-gap: 13px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link-column li a {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 10px;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.link-title {
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  border-bottom: 1px solid rgb(255 255 255 / 75%);
+}
+
+.link-title .arrow-icon {
+  width: 10px;
+  height: 10px;
+  margin-right: -1px;
+}
+
+.link-detail {
+  color: #c8d2ff;
+}
+
+.link-column li a:hover .link-title {
+  border-bottom-color: transparent;
+}
+
+@media (max-width: 480px) {
+  .portfolio {
+    min-height: 100vh;
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .intro {
+    margin-top: 52px;
+  }
+
+  .intro h1 {
+    font-size: clamp(21px, 6vw, 25px);
+  }
+
+  .intro p {
+    font-size: 15px;
+  }
+
+  .projects {
+    margin-top: 35px;
+  }
+
+  .project-card {
+    min-height: 78px;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 23px;
+  }
+
+  .project-mark {
+    width: 54px;
+    height: 54px;
+    flex-basis: 54px;
+  }
+
+  .project-name {
+    font-size: 15px;
+  }
+
+  .link-column ul {
+    column-gap: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
