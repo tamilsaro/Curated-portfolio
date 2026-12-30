@@ -1,0 +1,28 @@
+const fs=require('fs')
+const read=p=>fs.readFileSync(p,'utf8')
+const write=(p,d)=>fs.writeFileSync(p,d)
+if(fs.existsSync('vite.config.js')||fs.existsSync('about/index.html'))throw Error('Check existing pages')
+for(const ext of ['jsx','css'])fs.copyFileSync(process.argv[2]+'/AboutPage.'+ext,'src/AboutPage.'+ext)
+let s=read('src/App.jsx')
+s='import AboutPage from "./AboutPage"\n'+s.replace('const nav =',`const isAbout=/^\\/about(?:\\/index\\.html|\\/)?$/.test(window.location.pathname)
+const nav =`)
+.replace('href="#home" aria-label="Tamilmani, back to top"','href={isAbout?"/":"#home"} aria-label="Tamilmani, home"')
+.replace('const current = sections','if(isAbout){setActive("about");return}\n const current = sections')
+.replace('href={"#" + n.toLowerCase()}','href={n==="About"?"/about/":(isAbout?"/#":"#")+n.toLowerCase()}')
+.replace('active === n.toLowerCase() ? "location" : undefined','active === n.toLowerCase() ? (isAbout?"page":"location") : undefined')
+.replace('useMotion(paused);','useMotion(paused || isAbout);')
+.replace('<section className="hero wrap">','{isAbout?<AboutPage paused={paused} tools={tools} linkedin={linkedin} behance={behance} email={email}/>:<><section className="hero wrap">')
+.replace('<Questions />','<Questions /></>}')
+.replace('06 / Contact','{isAbout?"05":"06"} / Contact')
+.replace(/<p>\s*I’m a product designer based in Chennai,[\s\S]*?<\/a>/,`<p>I’m a UX designer at Duruper in Chennai. I design web applications and test them with the people who use them.</p>
+<p>Before Duruper, I worked on tools for hotel reservations, restaurant billing and rental management.</p>
+<a className="text" href="/about/"><Roll>More about me</Roll> <FiArrowRight/></a>`)
+.replace('["2.3", " yrs"','["1.5", "+ yrs"').replace('["6", "", "Design tools"]','["9", "", "Design tools"]')
+.replace('if (window.location.hash === "#work")','if (window.location.hash)').replace('document.getElementById("work")','document.getElementById(window.location.hash.slice(1))')
+write('src/App.jsx',s)
+fs.mkdirSync('about',{recursive:true})
+write('about/index.html',read('index.html').replace(/<title>.*?<\/title>/,'<title>About Tamilmani — UX &amp; Product Designer</title>').replace('Tamilmani is a product designer building thoughtful digital experiences.',"Explore Tamilmani’s UX design experience at Duruper, Ioready and Goitdev, education, tools and design practice."))
+write('vite.config.js',`import {defineConfig} from "vite"
+export default defineConfig({build:{rolldownOptions:{input:{home:'index.html',about:'about/index.html'}}}})
+`)
+

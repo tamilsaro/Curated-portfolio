@@ -1,0 +1,25 @@
+#work .sectionHead{justify-content:center;align-items:center;text-align:center}
+.projectTabs button{transition:color .24s,background-color .24s,box-shadow .24s}
+#work .projectTabs button[aria-selected="true"]{
+ font-weight:600;box-shadow:0 0 0 1px var(--orange),0 4px 12px #ad63051a
+}
+/* One shared grid cell reserves the tallest slide's height on every screen. */
+.slideStage{display:grid;isolation:isolate;overflow:clip;border-radius:15px;box-shadow:0 18px 38px -18px #24140326}
+.projectPanel{grid-area:1/1;min-width:0;display:grid;visibility:hidden;opacity:0;pointer-events:none;transform:translateX(calc(-1 * var(--travel))) scale(.97);transition:opacity .32s ease,transform .48s var(--ease),visibility 0s .48s}
+.projectPanel[aria-hidden="false"]{z-index:1;visibility:visible;opacity:1;pointer-events:auto;transform:none;transition:opacity .4s ease,transform .62s var(--ease),visibility 0s}
+@starting-style{
+ .projectPanel[aria-hidden="false"]{transform:translateX(var(--travel)) scale(.97);opacity:0}
+}
+.showCard{display:flex;flex-direction:column;justify-content:space-between;box-shadow:none}
+.showCard:focus-visible{outline-offset:-4px}
+.showInfo{flex:1}
+.showImage{flex:none;width:100%}
+.projectPanel[aria-hidden="true"] img{transform:scale(1.065)}
+.projectPager{display:flex;align-items:center;justify-content:center;gap:0;margin-top:9px}
+.projectPager button{height:44px;width:34px;display:grid;place-items:center;border-radius:18px}
+.projectPager button:before{content:"";width:9px;height:9px;border-radius:10px;background:var(--muted);opacity:.38;transition:width .38s var(--ease),background-color .24s,opacity .24s}
+.projectPager button:hover:before{opacity:.85}
+.projectPager button[aria-current]:before{background:var(--orange);width:28px;opacity:1}
+.still .projectPanel{transform:none}
+@media(max-width:600px){.showInfo{display:grid;align-content:center}}
+

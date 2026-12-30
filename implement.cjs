@@ -1,0 +1,8 @@
+const fs=require('fs'), path=require('path')
+const read=p=>fs.readFileSync(p,'utf8')
+const app=read('src/App.jsx')
+if(!app.includes('Execution is how I make it real.'))throw Error('Check project')
+fs.mkdirSync('public',{recursive:true})
+for(const file of ['portrait.webp','background.webp','Sections.jsx'])fs.copyFileSync(path.join(__dirname,file),(file.endsWith('jsx')?'src/':'public/')+file)
+fs.writeFileSync('src/App.jsx',"import Sections from './Sections'\n"+app.replace('make it real.', 'make it <em>real.</em>').replace('broader product','Broader product').replace('</main>','  <Sections projects={projects} />\n      </main>').replace('className="portfolio"','className="portfolio" id="top"').replace('className="intro" id="top"','className="intro"'))
+fs.writeFileSync('src/styles.css',read('src/styles.css').replace(/^@import.*$/, '@import "@fontsource-variable/dm-sans";').replace(/^@import.*/,'@import "@fontsource-variable/dm-sans";').replace('"DM Sans"','"DM Sans Variable"').replace(/@media \(max-width: 480px\)[\s\S]*?(?=@media)/,'')+'\n'+read(path.join(__dirname,'layout.css')))
