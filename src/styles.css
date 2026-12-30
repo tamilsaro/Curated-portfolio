@@ -2191,3 +2191,27 @@ footer h2 {
 .still .roll span:after {
   transform: none;
 }
+
+.bar .motionChoice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 36px;
+  height: 36px;
+  border-radius: 24px;
+  color: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.motionChoice svg { font-size: 18px; }
+.bar .motionChoice:hover, .still .bar .motionChoice {
+  background: var(--orange);
+  color: #18120a;
+}
+.still .bar .motionChoice { padding: 0 12px; }
+@media (max-width: 1050px) {
+  .still .bar .motionChoice { padding: 0; }
+  .motionChoice span { display: none; }
+}

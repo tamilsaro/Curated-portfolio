@@ -14,6 +14,7 @@ import {
   FiMenu,
   FiSun,
   FiMoon,
+  FiActivity,
   FiX,
   FiPlus,
   FiChevronRight,
@@ -107,7 +108,7 @@ function Logo() {
     </a>
   );
 }
-function Header({ dark, toggleTheme }) {
+function Header({ dark, toggleTheme, paused, toggleMotion }) {
   const [open, toggle] = useState(false);
   const [active, setActive] = useState("");
   const menu = useRef(null);
@@ -202,6 +203,13 @@ function Header({ dark, toggleTheme }) {
           </NavRail>
         </nav>
         <div className="actions">
+          <button type="button" className="motionChoice"
+            onClick={toggleMotion}
+            title={paused ? "Enable motion" : "Reduce motion"}
+            aria-label={paused ? "Enable motion" : "Reduce motion"}>
+            <FiActivity aria-hidden="true" />
+            {paused && <span>Enable motion</span>}
+          </button>
           <button
             type="button"
             className="icon themeToggle"
@@ -485,17 +493,14 @@ function Contact({ paused, dark }) {
   );
 }
 
-// Local previews autoplay. Public builds follow the visitor's motion preference.
+const motionQuery = "(prefers-reduced-motion: reduce)";
 function reduceMotion() {
-  if (typeof window === "undefined") return true;
-  const local = ["localhost", "127.0.0.1", "[::1]"].includes(
-    window.location.hostname,
-  );
-  return (
-    !local && window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
+  try {
+    const choice = localStorage.getItem("portfolio-motion");
+    if (choice === "full" || choice === "reduce") return choice === "reduce";
+  } catch {}
+  return window.matchMedia(motionQuery).matches;
 }
-
 function useTheme() {
   const [dark, setDark] = useState(
     () => document.documentElement.dataset.theme === "dark",
@@ -539,6 +544,12 @@ export default function App() {
     query.addEventListener("change", update);
     return () => query.removeEventListener("change", update);
   }, []);
+  function toggleMotion() {
+    try {
+      localStorage.setItem("portfolio-motion", paused ? "full" : "reduce");
+    } catch {}
+    setPaused(!paused);
+  }
   useScrollEngine(paused);
   useMotion(paused || isAbout);
 
@@ -547,7 +558,7 @@ export default function App() {
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <Header dark={dark} toggleTheme={toggleTheme} />
+      <Header dark={dark} toggleTheme={toggleTheme} paused={paused} toggleMotion={toggleMotion} />
       <main id="main">
         {isAbout ? (
           <Suspense
