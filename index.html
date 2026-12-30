@@ -7,7 +7,19 @@
       name="description"
       content="Tamilmani is a product designer building thoughtful digital experiences."
     />
-    <meta name="theme-color" content="#073de9" />
+    <meta name="theme-color" content="#fffdfa" />
+    <script>
+      // Resolve the theme before the first paint, even when storage is unavailable.
+      (() => {
+        let theme
+        try { theme = localStorage.getItem("portfolio-theme") } catch {}
+        if (theme !== "light" && theme !== "dark") {
+          theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
+        }
+        document.documentElement.dataset.theme = theme
+        document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#141312" : "#fffdfa"
+      })()
+    </script>
     <title>Tamilmani — Product Designer</title>
   </head>
   <body>

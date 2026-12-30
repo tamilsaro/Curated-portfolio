@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Explore Tamilmani’s UX design experience at Duruper, Ioready and Goitdev, education, tools and design practice."
+    />
+    <meta name="theme-color" content="#fffdfa" />
+    <script>
+      // Resolve the theme before the first paint, even when storage is unavailable.
+      (() => {
+        let theme
+        try { theme = localStorage.getItem("portfolio-theme") } catch {}
+        if (theme !== "light" && theme !== "dark") {
+          theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
+        }
+        document.documentElement.dataset.theme = theme
+        document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#141312" : "#fffdfa"
+      })()
+    </script>
+    <title>About Tamilmani — UX &amp; Product Designer</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

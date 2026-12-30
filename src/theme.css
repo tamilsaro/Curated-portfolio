@@ -1,0 +1,221 @@
+/* The .dark class on Stockwise is a section style in either theme. */
+:root {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #f8f3ed;
+  --paper: #141312;
+  --muted: #c5bdb6;
+  --accent: #ffb45f;
+  --line: #403b37;
+  --gray: #282523;
+}
+.themeToggle {
+  position: relative;
+  flex: none;
+  background: var(--gray);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.themeToggle svg {
+  position: absolute;
+  transition:
+    opacity 0.28s,
+    transform 0.48s var(--ease);
+}
+.themeToggle .sun {
+  transform: rotate(-80deg) scale(0.4);
+  opacity: 0;
+}
+.themeToggle .moon {
+  opacity: 1;
+  transform: rotate(0deg);
+}
+.themeToggle:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+[data-theme="dark"] .themeToggle .moon {
+  opacity: 0;
+  transform: rotate(80deg) scale(0.4);
+}
+[data-theme="dark"] .themeToggle .sun {
+  opacity: 1;
+  transform: rotate(0deg);
+  color: #ffb44c;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body,
+  .toolstage,
+  footer,
+  .demo,
+  .brief,
+  .switch {
+    transition:
+      background-color 0.32s ease,
+      color 0.25s ease,
+      border-color 0.3s ease;
+  }
+}
+@media (max-width: 850px) {
+  .bar .themeToggle {
+    width: 40px;
+    height: 40px;
+  }
+}
+@media (max-width: 615px) {
+  .bar .actions {
+    gap: 7px;
+  }
+  .bar .themeToggle {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+}
+@media (max-width: 385px) {
+  header .wrap.bar {
+    padding: 0 6px 0 13px;
+  }
+  .bar .actions {
+    gap: 4px;
+    margin-right: 0;
+  }
+  header .logo {
+    font-size: 17px;
+  }
+  header .btn.orange {
+    padding: 0 9px;
+    font-size: 11px;
+  }
+  .bar .icon.menu {
+    width: 32px;
+  }
+}
+[data-theme="dark"] {
+  .skip {
+    background: var(--paper);
+  }
+  header,
+  header.compact {
+    background: rgba(32, 30, 28, 0.83);
+    border-color: #ffffff21;
+    box-shadow:
+      inset 0 1px 0 #ffffff09,
+      0 10px 32px #0005;
+  }
+  nav.open {
+    background: #211f1efc;
+    border-color: var(--line);
+  }
+  nav a {
+    color: #ddd6d0;
+  }
+  nav a:hover,
+  nav [aria-current],
+  .logo span,
+  .numbers span,
+  .hero small,
+  .legal,
+  .archiveRow[data-active="true"] strong,
+  .archiveRow[data-active="true"] > span {
+    color: var(--accent);
+  }
+  .hero .titleLine:last-child .mask:last-child {
+    color: var(--orange);
+  }
+  .hero small:before {
+    box-shadow: 0 0 0 5px #ff980024;
+  }
+  header .btn.orange {
+    background: var(--orange);
+    color: #301800;
+  }
+  header .btn.orange:hover {
+    background: #ffb347;
+  }
+  .hero .btn:not(.orange) {
+    background: var(--gray);
+  }
+  .hero .btn:not(.orange):hover,
+  .archiveRow:before,
+  .brief,
+  .toolbox button[aria-pressed="true"] {
+    background: #412b18;
+  }
+  .hero .btn:not(.orange):hover {
+    border-color: #965519;
+  }
+  .ribbon {
+    background: #211b16;
+    border-block: 1px solid var(--line);
+  }
+  .switch [aria-pressed="true"],
+  .project:is(:hover, :focus-visible) .label svg,
+  .archiveRow:hover svg,
+  .filters [aria-pressed="true"],
+  .item button:is(:hover, :active),
+  .pointer,
+  .demoTop strong svg,
+  #contact .contactRow .icon:hover {
+    background: var(--orange);
+    color: #301800;
+  }
+  .dark {
+    background:
+      radial-gradient(ellipse at 78% 42%, #472910, transparent 55%), #100e0d;
+    background-size: 100% 145%;
+    border-block: 1px solid var(--line);
+  }
+  .demo {
+    background: #201e1c;
+    color: var(--ink);
+    border: 1px solid #ffffff1f;
+  }
+  .brief p {
+    color: #ffe7cd;
+  }
+  .s1 {
+    color: #ffda80;
+  }
+  .s2 {
+    color: #ff9186;
+  }
+  .toolstage {
+    background: radial-gradient(
+      ellipse at 50% 34%,
+      #563518,
+      #2d231a 50%,
+      #201e1b
+    );
+    border-color: #493b2d;
+  }
+  .dial,
+  .dial:before {
+    border-color: #945f2c;
+  }
+  .satellite img {
+    background: #38322e;
+  }
+  .portrait {
+    background: #efbc90;
+  }
+  footer {
+    background: #251c15;
+  }
+  .contactRow .icon {
+    background: #433329;
+  }
+  .foot {
+    border-color: #ffffff28;
+  }
+  .moving .contactRow a:after {
+    background-image: linear-gradient(
+      90deg,
+      #fff1de 25%,
+      #ff9a00 50%,
+      #fff1de 75%
+    );
+  }
+}
